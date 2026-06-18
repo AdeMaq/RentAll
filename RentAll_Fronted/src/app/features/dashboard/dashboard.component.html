@@ -1,0 +1,122 @@
+<div class="d-flex">
+
+  <!-- SIDEBAR -->
+  <div class="bg-dark text-white p-3 vh-100" style="width: 240px;">
+
+    <h4 class="mb-4">RentAll</h4>
+
+    <ul class="nav flex-column">
+
+      <li class="nav-item mb-2">
+        <a class="nav-link text-white" href="#">📊 Dashboard</a>
+      </li>
+
+      <li class="nav-item mb-2">
+        <a class="nav-link text-white" routerLink="/listitem">📦 My Items</a>
+      </li>
+
+      <li class="nav-item mb-2">
+        <a class="nav-link text-white" routerLink="/bookingrequest">📥 Rental Requests</a>
+      </li>
+
+    </ul>
+
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div class="flex-grow-1 p-4">
+
+    <!-- TOP BAR -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <h2>Dashboard</h2>
+      <button class="btn btn-primary" routerLink="/additem">+ Add New Item</button>
+    </div>
+
+    <!-- STATS CARDS -->
+    <div class="row">
+
+      <div class="col-md-3">
+        <div class="card text-bg-primary p-3">
+          <h6>Total Items</h6>
+          <h3>{{ totalItems }}</h3>
+        </div>
+      </div>
+
+      <div class="col-md-3">
+        <div class="card text-bg-success p-3">
+          <h6>Active Rentals</h6>
+          <h3>{{ activeRentals }}</h3>
+        </div>
+      </div>
+
+      <div class="col-md-3">
+        <div class="card text-bg-warning p-3">
+          <h6>Pending Requests</h6>
+          <h3>{{ pendingRequests }}</h3>
+        </div>
+      </div>
+
+      <div class="col-md-3">
+        <div class="card text-bg-dark p-3">
+          <h6>Total Earnings</h6>
+          <h3>${{ totalEarnings }}</h3>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- MY ITEMS TABLE -->
+    <div class="card mt-4">
+
+      <div class="card-header d-flex justify-content-between">
+        <span>My Items</span>
+      </div>
+
+      <div class="card-body">
+
+        <table class="table table-hover">
+          <thead>
+            <tr>
+              <th>Item</th>
+              <th>Price/Day</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr *ngFor="let item of itemlist">
+
+              <td>{{ item.name }}</td>
+
+              <td>Rs {{ item.dailyRate }}</td>
+
+              <td>
+                <span
+                  class="badge"
+                  [ngClass]="{
+                    'bg-success':           getItemStatus(item.id) === 'Available',
+                    'bg-warning text-dark': getItemStatus(item.id) === 'Pending',
+                    'bg-danger':            getItemStatus(item.id) === 'Rented'
+                  }">
+                  {{ getItemStatus(item.id) }}
+                </span>
+              </td>
+
+              <td>
+                <button class="btn btn-sm btn-warning me-2" (click)="editItem(item)">Edit</button>
+                <button class="btn btn-sm btn-danger" (click)="deleteItem(item.id)">Delete</button>
+              </td>
+
+            </tr>
+          </tbody>
+
+        </table>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

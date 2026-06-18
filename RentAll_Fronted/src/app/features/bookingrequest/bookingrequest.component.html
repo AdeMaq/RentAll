@@ -1,0 +1,64 @@
+<div class="container py-4">
+
+  <h3 class="fw-bold mb-4">Booking Requests</h3>
+
+  <div class="row g-3">
+
+    <div class="col-12 col-md-6 col-lg-4"
+         *ngFor="let booking of bookingRequests">
+
+      <div class="card shadow-sm border-0 rounded-4 h-100">
+
+        <div class="card-body">
+
+          <!-- Equipment -->
+          <h5 class="fw-bold mb-1">
+            {{ booking.equipmentName }}
+          </h5>
+
+          <p class="text-muted mb-2">
+            {{ booking.renterName }} • {{ booking.email }}
+          </p>
+
+          <!-- Dates -->
+          <div class="small mb-2">
+            <div><strong>Total Price:</strong> {{ booking.totalPrice }}</div>
+            <div><strong>Deposit Amount:</strong> {{ booking.depositAmount }}</div>
+          </div>
+
+          <!-- Status -->
+          <span class="badge mb-3 px-3 py-2"
+                [ngClass]="{
+                  'bg-warning text-dark': booking.status === 'Pending',
+                  'bg-success': booking.status === 'Accepted',
+                  'bg-danger': booking.status === 'Rejected'
+                }">
+                {{ booking.status }}
+          </span>
+
+          <!-- Actions -->
+          <div class="d-flex gap-2">
+
+            <button class="btn btn-success w-100"
+                    (click)="acceptBooking(booking.id)"
+                    [disabled]="booking.status !== 'Pending'">
+              Accept
+            </button>
+
+            <button class="btn btn-outline-danger w-100"
+                    (click)="rejectBooking(booking.id)"
+                    [disabled]="booking.status !== 'Pending'">
+              Reject
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

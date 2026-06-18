@@ -1,0 +1,16 @@
+
+.min-vh-75 {
+  min-height: 75vh;
+}
+
+.card {
+  border-radius: 1rem;
+}
+
+.form-control {
+  border-radius: 0.75rem;
+}
+
+.btn {
+  border-radius: 0.75rem;
+}
